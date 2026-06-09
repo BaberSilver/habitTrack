@@ -11,8 +11,15 @@ export default function QuoteCard() {
         style={styles.bg}
         imageStyle={{ borderRadius: 14 }}
       >
-        <View style={styles.pill}><ThemedText style={styles.pillText}>MOTIVATIONAL QUOTE</ThemedText></View>
-        <ThemedText style={styles.quote}>"It does not matter how slowly you go as long as you do not stop."</ThemedText>
+            <View style={styles.pill}>
+                <ThemedText style={styles.pillText}>
+                    MOTIVATIONAL QUOTE
+                </ThemedText>
+            </View>
+            
+            <ThemedText style={styles.quote}>
+                "It does not matter how slowly you go as long as you do not stop."
+            </ThemedText>
       </ImageBackground>
     </View>
   );
@@ -20,7 +27,7 @@ export default function QuoteCard() {
 
 const styles = StyleSheet.create({
   container: {
-    width: '100%',
+    width: '140%',
     maxWidth: MaxContentWidth,
     marginTop: Spacing.four,
   },
@@ -35,7 +42,7 @@ const styles = StyleSheet.create({
     top: 12,
     left: 12,
     backgroundColor: '#1e64ff',
-    paddingHorizontal: 10,
+    paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 999,
   },
@@ -48,5 +55,7 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontSize: 16,
     fontStyle: 'italic',
+    flex: 1,
+    textAlign: 'center',
   },
 });

@@ -1,32 +1,40 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
+
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
+
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import StatCard from '@/components/StatCard';
+import ConsistencyGrid from '@/components/ConsistencyGrid';
+import RecoveryChart from '@/components/RecoveryChart';
+import SmartInsightCard from '@/components/SmartInsightCard';
 
 
 export default function HomeScreen() {
   return (
-    <ThemedView style={styles.container}>
+    <ScrollView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
-        <ThemedText style={styles.text}>
-          Welcome to HabitTrack! This is the Insights screen.
-        </ThemedText>
-        <ThemedText style={styles.text}>
-          Device: {Device.modelName} ({Platform.OS})
-        </ThemedText>
+        <View style={styles.row}>
+          <StatCard title="Current Streak" value="12" subtitle="days" />
+          <StatCard title="Fail-Safe Rate" value="85%" subtitle="Safety nets saved 17 habits" />
+        </View>
+
+        <ConsistencyGrid />
+
+        <RecoveryChart />
+
+        <SmartInsightCard>
+          On Wednesdays, your energy dips. Your '2-minute stretch' backup is keeping your momentum alive. Great job using the safety net!
+        </SmartInsightCard>
       </SafeAreaView>
-    </ThemedView>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: '#fff',
     paddingHorizontal: Spacing.five,
   },
   safeArea: {
@@ -35,6 +43,12 @@ const styles = StyleSheet.create({
     width: '100%',
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  row: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+    marginBottom: Spacing.five,
   },
   text: {
     fontSize: 18,

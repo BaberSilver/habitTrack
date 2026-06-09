@@ -1,19 +1,20 @@
-import { Platform, StyleSheet, TextInput } from 'react-native';
+import { StyleSheet, TextInput, View ,ScrollView} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 import {Image} from 'expo-image';
+import RoutineCard from '@/components/RoutineCard';
+import SmartInsightCard from '@/components/SmartInsightCard';
 
 export default function HomeScreen() {
   return (
-    <ThemedView style={styles.container}>
+    <ScrollView style={styles.container}>
 
       <SafeAreaView style={styles.header}>
         <Image
           source={require('@/assets/images/icon.png')}
-          style={{ width: 50, height: 50}}
+          style={{ width: 40, height: 40}}
         />
         <ThemedText style={styles.heading}>
           My Routines
@@ -32,19 +33,22 @@ export default function HomeScreen() {
       </SafeAreaView>
 
       <SafeAreaView style={styles.safeArea}>
-        <ThemedText style={styles.text}>
-          Welcome to HabitTrack! This is the home screen.
-        </ThemedText>
+        <RoutineCard title="Morning Meditation" time="7:00 AM" subtitle="Morning" />
+        <RoutineCard title="Go to Gym" time="6:00 PM" subtitle="Evening — High Priority" />
+
+        <SmartInsightCard>
+          You're 40% more likely to complete 'Go to Gym' if you start before 6:15 PM.
+        </SmartInsightCard>
       </SafeAreaView>
-    </ThemedView>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: '#fff',
+    marginTop: Spacing.five,
     paddingHorizontal: Spacing.five,
   },
   header: {
@@ -52,22 +56,22 @@ const styles = StyleSheet.create({
     maxWidth: MaxContentWidth,
     flexDirection: 'row',
     alignItems: 'center',
-    marginStart: Spacing.five,
-    paddingHorizontal: Spacing.five,
     paddingBottom: Spacing.five,
   },
   search: {
     width: '100%',
-    maxWidth: MaxContentWidth,
-    padding: Spacing.three,
+    height: "15%",
     borderRadius: Spacing.two,
-    backgroundColor: '#eee',
+    backgroundColor: '#f0f0f0',
     flexDirection: 'row',
+    paddingHorizontal: Spacing.three,
+    alignItems: 'center',
+    marginBottom: Spacing.five,
+
   },
   image: { 
-    width: 20, 
-    height: 20, 
-    marginRight: Spacing.two 
+    width: 30, 
+    height: 30,
   },
   searchInput: {
     flex: 1,
@@ -77,13 +81,13 @@ const styles = StyleSheet.create({
     flex: 1,
     maxWidth: MaxContentWidth,
     width: '100%',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: '#fff',
   },
   heading: {
-    fontSize: 32,
+    fontSize: 20,
     fontWeight: 'bold',
     marginStart: Spacing.five,
+    color: '#002fff',
   },
   text: {
     fontSize: 18,
