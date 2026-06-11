@@ -3,7 +3,9 @@ import { View, StyleSheet, ImageBackground } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import { Spacing, MaxContentWidth } from '@/constants/theme';
 
-export default function QuoteCard() {
+export default function QuoteCard({ quote }: { quote?: string }) {
+  const displayedQuote = quote ?? 'It does not matter how slowly you go as long as you do not stop.';
+
   return (
     <View style={styles.container}>
       <ImageBackground
@@ -18,7 +20,7 @@ export default function QuoteCard() {
             </View>
             
             <ThemedText style={styles.quote}>
-                "It does not matter how slowly you go as long as you do not stop."
+                "{displayedQuote}"
             </ThemedText>
       </ImageBackground>
     </View>
@@ -27,7 +29,7 @@ export default function QuoteCard() {
 
 const styles = StyleSheet.create({
   container: {
-    width: '140%',
+    width: '115%',
     maxWidth: MaxContentWidth,
     marginTop: Spacing.four,
   },
@@ -55,7 +57,7 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontSize: 16,
     fontStyle: 'italic',
+    marginTop: Spacing.five,
     flex: 1,
-    textAlign: 'center',
   },
 });

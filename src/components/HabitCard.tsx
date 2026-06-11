@@ -7,26 +7,63 @@ type Habit = {
   id: string;
   title: string;
   subtitle?: string;
-  status?: 'pending' | 'done' | 'missed' | 'scheduled';
+  deadlineMinutes?: number;
+  completedAt?: number | null;
 };
 
-export default function HabitCard({ habit, onToggle }: { habit: Habit; onToggle: () => void }) {
-  const isDone = habit.status === 'done';
+type HabitCardProps = {
+  habit: Habit;
+  onToggle: () => void;
+  onEdit?: () => void;
+  onDelete?: () => void;
+  onManageFallbacks?: () => void;
+};
+
+export default function HabitCard({ habit, onToggle, onEdit, onDelete, onManageFallbacks }: HabitCardProps) {
+  const isDone = Boolean(habit.completedAt);
 
   return (
     <View style={styles.card}>
-      <View style={styles.leftIcon} />
+      <View style={styles.mainRow}>
+        <View style={styles.leftIcon} />
 
-      <View style={styles.content}>
-        <ThemedText style={styles.title}>{habit.title}</ThemedText>
-        {habit.subtitle ? <ThemedText style={styles.subtitle}>{habit.subtitle}</ThemedText> : null}
+        <View style={styles.content}>
+          <ThemedText style={styles.title}>{habit.title}</ThemedText>
+          {habit.subtitle ? <ThemedText style={styles.subtitle}>{habit.subtitle}</ThemedText> : null}
+        </View>
+
+        <TouchableOpacity onPress={onToggle} accessibilityLabel={`Toggle ${habit.title}`}>
+          <View style={[styles.check, isDone ? styles.checkDone : styles.checkPending]}>
+            {isDone ? <ThemedText style={styles.checkMark}>✓</ThemedText> : null}
+          </View>
+        </TouchableOpacity>
       </View>
 
-      <TouchableOpacity onPress={onToggle} accessibilityLabel={`Toggle ${habit.title}`}>
-        <View style={[styles.check, isDone ? styles.checkDone : styles.checkPending]}>
-          {isDone ? <ThemedText style={styles.checkMark}>✓</ThemedText> : null}
+      {onEdit || onDelete || onManageFallbacks ? (
+        <View style={styles.actionRow}>
+          {onEdit ? (
+            <TouchableOpacity onPress={onEdit} style={styles.actionButton} accessibilityLabel={`Edit ${habit.title}`}>
+              <ThemedText style={styles.actionText}>Edit</ThemedText>
+            </TouchableOpacity>
+          ) : null}
+
+          {onManageFallbacks ? (
+            <TouchableOpacity
+              onPress={onManageFallbacks}
+              style={styles.actionButton}
+              accessibilityLabel={`Manage fallbacks for ${habit.title}`}
+            >
+              <ThemedText style={styles.actionText}>Fallbacks</ThemedText>
+            </TouchableOpacity>
+          ) : null}
+
+          {onDelete ? (
+            <TouchableOpacity onPress={onDelete} style={styles.actionButton} accessibilityLabel={`Delete ${habit.title}`}>
+              <ThemedText style={[styles.actionText, styles.dangerText]}>Delete</ThemedText>
+            </TouchableOpacity>
+          ) : null}
         </View>
-      </TouchableOpacity>
+      ) : null}
     </View>
   );
 }
@@ -39,9 +76,11 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: Spacing.four,
     marginVertical: Spacing.two,
+    elevation: 2,
+  },
+  mainRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    elevation: 2,
   },
   leftIcon: {
     width: 44,
@@ -82,5 +121,24 @@ const styles = StyleSheet.create({
   checkMark: {
     color: '#fff',
     fontWeight: '700',
+  },
+  actionRow: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    flexWrap: 'wrap',
+    gap: Spacing.two,
+    marginTop: Spacing.two,
+  },
+  actionButton: {
+    paddingVertical: 4,
+    paddingHorizontal: 8,
+  },
+  actionText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: '#1e64ff',
+  },
+  dangerText: {
+    color: '#b42318',
   },
 });
